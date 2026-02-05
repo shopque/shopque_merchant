@@ -1,0 +1,35 @@
+.resetWrapper {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    background: #fff;
+    border-radius: 12px;
+    // box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.logoBox {
+    display: inline-block;
+    margin-left: -12px;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: -5px 0px 1rem 5px;
+}
+
+.primaryBtn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.3s;
+    &:hover {
+        background: #0056b3;
+    }
+}

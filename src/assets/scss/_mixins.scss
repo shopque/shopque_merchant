@@ -1,0 +1,168 @@
+// ====================================== Font Mixins ======================================
+@use "@/assets/scss/variables" as *;
+
+// =========================== 400 fonts ===========================
+// Federo, Jaldi, Figtree, IstokWeb
+
+@mixin titleLarge400 {
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    line-height: 40px;
+}
+
+@mixin titleMedium400 {
+    font-size: 36px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    line-height: 36px;
+}
+
+@mixin titleSmall400 {
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 28px;
+}
+
+@mixin bodyLarge400 {
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0.15px;
+    line-height: 24px;
+}
+
+@mixin bodyMedium400 {
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.25px;
+    line-height: 20px;
+}
+
+@mixin bodySmall400 {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+    line-height: 14px;
+}
+
+// =========================== 500 fonts ===========================
+// Figtree
+
+@mixin titleLarge500 {
+    font-size: 40px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    line-height: 40px;
+}
+
+@mixin titleMedium500 {
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    line-height: 36px;
+}
+
+@mixin titleSmall500 {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    line-height: 28px;
+}
+
+@mixin bodyLarge500 {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.15px;
+    line-height: 24px;
+}
+
+@mixin bodyMedium500 {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.25px;
+    line-height: 20px;
+}
+
+@mixin bodySmall500 {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    line-height: 14px;
+}
+
+// =========================== 700 fonts ===========================
+// Jaldi, Figtree, IstokWeb, Farro
+
+@mixin titleLarge700 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 40px;
+}
+
+@mixin titleMedium700 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 36px;
+}
+
+@mixin titleSmall700 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 28px;
+}
+
+@mixin bodyLarge700 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.15px;
+    line-height: 24px;
+}
+
+@mixin bodyMedium700 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    line-height: 20px;
+}
+
+@mixin bodySmall700 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    line-height: 14px;
+}
+
+
+// // ======= Body Fonts =======
+// @mixin bodyLarge { ... }
+// @mixin bodyMedium { ... }
+
+// // ======= Headline Fonts =======
+// @mixin headlineLarge { ... }
+
+// // ======= Title Fonts (Federo) =======
+// @mixin titleLarge { ... }
+
+
+
+
+
+
+
+// ====================================== Properties Mixin ======================================
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-center-space-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+

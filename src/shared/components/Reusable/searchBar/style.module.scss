@@ -1,0 +1,61 @@
+.searchForm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 50px;
+  padding: 4px 8px;
+  overflow: hidden;
+
+  // transition applied on width
+  transition: width 0.4s ease, opacity 0.3s ease;
+
+  position: absolute;
+  right: -4px;
+  top: -20px;
+}
+
+.collapsed {
+  width: 0;
+  opacity: 0;
+  pointer-events: none; // prevent interaction when hidden
+}
+
+.expanded {
+  width: 280px; // choose how wide you want
+  opacity: 1;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 6px 8px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  min-width: 0; // important for flex shrink animation
+}
+
+.searchButton {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 3px 12px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+
+  &:hover {
+    background: #0056b3;
+  }
+}
+
+.closeIcon {
+  cursor: pointer;
+  font-size: 20px;
+  color: #888;
+  &:hover {
+    color: #000;
+  }
+}

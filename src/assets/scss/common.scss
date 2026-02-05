@@ -1,0 +1,122 @@
+@use "@/assets/scss/fonts" as *;
+@use "@/assets/scss/variables" as *;
+@use "@/assets/scss/mixins" as *;
+
+[data-light-mode='true'] {
+
+/* ---------------------------------------------------------------*/
+/*                           BackGrounds                          */
+/* ---------------------------------------------------------------*/
+
+  --theme-bg: #ffffff;
+  --offer-bar-bg: #323131;
+  
+/* ---------------------------------------------------------------*/
+/*                           Color                                */
+/* ---------------------------------------------------------------*/
+  --text-white-black: #000000;
+  --text-black-white: #ffffff;
+  --bar-text-color: #D7D5D5;
+  --text-primary-0: $primary_0;
+  --text-primary-1: $primary_-1;
+}
+
+[data-light-mode='false'] {
+
+/* ---------------------------------------------------------------*/
+/*                           BackGrounds                          */
+/* ---------------------------------------------------------------*/
+
+  --theme-bg: #121212;
+  --offer-bar-bg: #323131;
+
+/* ---------------------------------------------------------------*/
+/*                           Color                                */
+/* ---------------------------------------------------------------*/
+  --text-white-black: #ffffff;
+  --text-black-white: #000000;
+  --bar-text-color: #D7D5D5;
+}
+
+:root {
+  scroll-behavior: initial;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  margin: 0px;
+  padding: 0px;
+  outline: none;
+}
+
+body {
+  position: relative;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+a:hover,
+a:focus,
+a:visited,
+a:active {
+  text-decoration: none;
+  outline: none;
+}
+
+.container{
+  width: 100%;
+  min-width: 100%;
+  padding: 0px 83px;
+
+  @media screen and (max-width: 768px) {
+    padding: 0px 20px;
+  }
+}
+
+// ===================================== Fonts =====================================
+.font-federo {
+  font-family: $federo;
+}
+
+.flex-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.flex-center-between {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-row-center {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+.flex-row-center-between {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.BodyWrapper{
+    display: flex;
+    min-height: calc(100vh - 35px);
+    overflow: scroll;
+    background: #f3f4f6; // bg-gray-100
+    border-radius: 4px;
+    padding: 10px 0px;
+}
