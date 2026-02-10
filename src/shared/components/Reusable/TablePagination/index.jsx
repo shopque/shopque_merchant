@@ -2,6 +2,7 @@
 
 import { ChevronLeftIcon, ChevronRightIcon } from '@/assets/reactIcons';
 import { Button } from '../button';
+import styles from './style.module.scss';
 
 export function TablePagination({
     page,
@@ -13,9 +14,9 @@ export function TablePagination({
     variant,
 }) {
     return (
-        <div className={`flex items-center justify-between gap-4 ${className}`}>
+        <div className={`${styles.wrapper} ${className || ''}`}>
             {/* Left Controls */}
-            <div className="flex gap-2">
+            <div className={styles.group}>
                 {firstLast && (
                     <Button
                         type="button"
@@ -23,7 +24,7 @@ export function TablePagination({
                         onClick={() => setPage(1)}
                         disabled={page === 1}
                     >
-                        <ChevronLeftIcon className="h-4 w-4" />
+                        <ChevronLeftIcon className={styles.icon} />
                         First
                     </Button>
                 )}
@@ -33,14 +34,14 @@ export function TablePagination({
                     onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
                     disabled={page === 1}
                 >
-                    <ChevronLeftIcon className="h-4 w-4" />
+                    <ChevronLeftIcon className={styles.icon} />
                     Previous
                 </Button>
             </div>
             {/* Current Page */}
-            {showPageNumber && <span className="text-muted-foreground text-sm">Page {page}</span>}
+            {showPageNumber && <span className={styles.pageText}>Page {page}</span>}
             {/* Right Controls */}
-            <div className="flex gap-2">
+            <div className={styles.group}>
                 <Button
                     type="button"
                     variant={variant ? variant : 'outline'}
@@ -48,7 +49,7 @@ export function TablePagination({
                     disabled={page >= totalPages}
                 >
                     Next
-                    <ChevronRightIcon className="h-4 w-4" />
+                    <ChevronRightIcon className={styles.icon} />
                 </Button>
                 {firstLast && (
                     <Button
@@ -58,7 +59,7 @@ export function TablePagination({
                         disabled={page >= totalPages}
                     >
                         Last
-                        <ChevronRightIcon className="h-4 w-4" />
+                        <ChevronRightIcon className={styles.icon} />
                     </Button>
                 )}
             </div>

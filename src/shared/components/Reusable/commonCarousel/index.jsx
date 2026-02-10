@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from '../carousel.jsx/index.jsx';
 import { cn } from '@/shared/utils/index.js';
+import styles from './style.module.scss';
 
 function getBasisFraction(basisClass) {
   if (!basisClass) return 1; // default full width (1/1)
@@ -52,9 +53,8 @@ function CommonCarousel({
     <Carousel
       {...props}
       className={cn(
-        noGutter
-          ? 'w-screen rounded-[6px] md:rounded-[12px]'
-          : 'rounded-[6px] md:rounded-[12px]',
+        styles.carouselBase,
+        noGutter ? styles.carouselNoGutter : '',
         props.className,
       )} // noGutter as mobile width is [92vw]
       opts={{
@@ -66,9 +66,8 @@ function CommonCarousel({
       <CarouselContent
         {...componentsProps?.content}
         className={cn(
-          noGutter
-            ? 'rounded-[6px] !pl-[4vw] md:rounded-[12px]'
-            : 'rounded-[6px] md:rounded-[12px]',
+          styles.contentBase,
+          noGutter ? styles.contentNoGutter : '',
           componentsProps?.content?.className,
         )}
       >
@@ -85,24 +84,20 @@ function CommonCarousel({
       <CarouselNext
         {...componentsProps?.nextArrow}
         className={cn(
-          'hidden size-11 md:flex',
-          position === 'inside' ? 'right-2' : '-right-4',
-          variant === 'elevated' &&
-            'text-foreground/80 hover:text-foreground bg-white/80 shadow-lg transition-all duration-200 hover:bg-white hover:shadow-xl',
-          variant === 'grouped' &&
-            'transition-all duration-300 md:opacity-0 md:group-hover:opacity-100 md:disabled:opacity-0',
+          styles.arrowBase,
+          position === 'inside' ? styles.arrowInsideRight : styles.arrowOutsideRight,
+          variant === 'elevated' ? styles.arrowElevated : '',
+          variant === 'grouped' ? styles.arrowGrouped : '',
           componentsProps?.nextArrow?.className,
         )}
       />
       <CarouselPrevious
         {...componentsProps?.prevArrow}
         className={cn(
-          'hidden size-11 md:flex',
-          position === 'inside' ? 'left-2' : '-left-4',
-          variant === 'elevated' &&
-            'text-foreground/80 hover:text-foreground bg-white/80 shadow-lg transition-all duration-200 hover:bg-white hover:shadow-xl',
-          variant === 'grouped' &&
-            'transition-all duration-300 md:opacity-0 md:group-hover:opacity-100 md:disabled:opacity-0',
+          styles.arrowBase,
+          position === 'inside' ? styles.arrowInsideLeft : styles.arrowOutsideLeft,
+          variant === 'elevated' ? styles.arrowElevated : '',
+          variant === 'grouped' ? styles.arrowGrouped : '',
           componentsProps?.prevArrow?.className,
         )}
       />
@@ -111,18 +106,18 @@ function CommonCarousel({
           componentProps={{
             dot: {
               className: cn(
-                'w-2.5 h-[7px] bg-white border border-black/20 cursor-pointer',
+                styles.dot,
                 componentsProps?.dots?.dotClassName,
               ),
             },
             activeDotClassName: cn(
-              'bg-primary !w-8 scale-100',
+              styles.dotActive,
               componentsProps?.dots?.activeDotClassName,
             ),
           }}
           count={data.length}
           className={cn(
-            'absolute right-0 bottom-1 left-0 py-2',
+            styles.dots,
             componentsProps?.dots?.dotContainerClassName,
           )}
         />

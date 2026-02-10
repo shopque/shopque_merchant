@@ -1,0 +1,21 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pageText {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+}

@@ -1,5 +1,6 @@
 "use client";
 import { useReactTable, flexRender, getCoreRowModel } from "@tanstack/react-table";
+import styles from "./style.module.scss";
 
 export function DataTable({ columns, data }) {
   const table = useReactTable({
@@ -9,13 +10,16 @@ export function DataTable({ columns, data }) {
   });
 
   return (
-    <div className="overflow-x-scroll rounded-lg shadow-md">
-    <table className="w-full">
-      <thead className="bg-gray-100">
+    <div className={styles.wrapper}>
+    <table className={styles.table}>
+      <thead className={styles.thead}>
         {table.getHeaderGroups().map((headerGroup) => (
           <tr key={headerGroup.id}>
             {headerGroup.headers.map((header, ind) => (
-              <th key={header.id} className={`whitespace-nowrap !p-1 !py-3 !pl-2 text-left ${ind ===0 && '!pl-7'} ${header.column.columnDef.className ? header.column.columnDef.className : ''}`}>
+              <th
+                key={header.id}
+                className={`${styles.headerCell} ${ind === 0 ? styles.firstCell : ''} ${header.column.columnDef.className ? header.column.columnDef.className : ''}`}
+              >
                 {flexRender(header.column.columnDef.header, header.getContext())}
               </th>
             ))}
@@ -24,9 +28,12 @@ export function DataTable({ columns, data }) {
       </thead>
       <tbody>
         {table.getRowModel().rows.map((row,index) => (
-          <tr key={row.id} className={`${index !== 0 && 'border-t'}`}>
+          <tr key={row.id} className={index !== 0 ? styles.rowBorder : ''}>
             {row.getVisibleCells().map((cell, ind) => (
-              <td key={cell.id} className={`!p-1 !pl-2 ${ind ===0 && '!pl-7'}`}>
+              <td
+                key={cell.id}
+                className={`${styles.cell} ${ind === 0 ? styles.firstCell : ''}`}
+              >
                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
               </td>
             ))}

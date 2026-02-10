@@ -5,6 +5,7 @@ import useEmblaCarousel from 'embla-carousel-react';
 
 import { cn } from '@/shared/utils';
 import { Button } from '../button';
+import styles from './style.module.scss';
 
 const CarouselContext = React.createContext(null);
 
@@ -95,7 +96,7 @@ function Carousel({
     >
       <div
         onKeyDownCapture={handleKeyDown}
-        className={cn('relative', className)}
+        className={cn(styles.carousel, className)}
         role="region"
         aria-roledescription="carousel"
         data-slot="carousel"
@@ -117,11 +118,15 @@ function CarouselContent({
   return (
     <div
       ref={carouselRef}
-      className={cn('overflow-hidden', containerClassName)}
+      className={cn(styles.contentContainer, containerClassName)}
       data-slot="carousel-content"
     >
       <div
-        className={cn('flex', orientation === 'horizontal' ? '-ml-4' : '-mt-4 flex-col', className)}
+        className={cn(
+          styles.content,
+          orientation === 'horizontal' ? styles.contentHorizontal : styles.contentVertical,
+          className,
+        )}
         {...props}
       />
     </div>
@@ -137,8 +142,8 @@ function CarouselItem({ className, ...props }) {
       aria-roledescription="slide"
       data-slot="carousel-item"
       className={cn(
-        'min-w-0 shrink-0 basis-full',
-        orientation === 'horizontal' ? 'pl-4' : 'pt-4',
+        styles.item,
+        orientation === 'horizontal' ? styles.itemHorizontal : styles.itemVertical,
         className,
       )}
       {...props}
@@ -162,17 +167,15 @@ function CarouselPrevious({
       variant={variant}
       size={size}
       className={cn(
-        'absolute size-8 rounded-full bg-white hover:bg-white',
-        orientation === 'horizontal'
-          ? 'top-1/2 -left-12 -translate-y-1/2'
-          : '-top-12 left-1/2 -translate-x-1/2 rotate-90',
+        styles.arrowButton,
+        orientation === 'horizontal' ? styles.arrowPrevHorizontal : styles.arrowPrevVertical,
         className,
       )}
       onClick={scrollPrev}
       {...props}
     >
       {'<'}
-      <span className="sr-only">Previous slide</span>
+      <span className={styles.srOnly}>Previous slide</span>
     </Button>
   );
 }
@@ -193,17 +196,15 @@ function CarouselNext({
       variant={variant}
       size={size}
       className={cn(
-        'absolute size-8 rounded-full bg-white hover:bg-white',
-        orientation === 'horizontal'
-          ? 'top-1/2 -right-12 -translate-y-1/2'
-          : '-bottom-12 left-1/2 -translate-x-1/2 rotate-90',
+        styles.arrowButton,
+        orientation === 'horizontal' ? styles.arrowNextHorizontal : styles.arrowNextVertical,
         className,
       )}
       onClick={scrollNext}
       {...props}
     >
       {'>'}
-      <span className="sr-only">Next slide</span>
+      <span className={styles.srOnly}>Next slide</span>
     </Button>
   );
 }
@@ -244,7 +245,7 @@ function CarouselDots({
 
   return (
     <div
-      className={cn('flex justify-center gap-2', className)}
+      className={cn(styles.dots, className)}
       data-slot="carousel-dots"
       {...props}
     >
@@ -253,10 +254,9 @@ function CarouselDots({
           key={index}
           {...componentProps?.dot}
           className={cn(
-            'h-2 w-2 rounded-full transition-all',
-            selectedIndex === index
-              ? `bg-primary scale-125 ${componentProps?.activeDotClassName}`
-              : 'bg-muted hover:bg-muted/80',
+            styles.dot,
+            selectedIndex === index ? styles.dotActive : '',
+            componentProps?.activeDotClassName,
             componentProps?.dot?.className,
           )}
           onClick={(event) => {

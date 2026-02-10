@@ -2,6 +2,7 @@
 import axios from 'axios';
 import { getCookie } from '@/shared/handlers/helperFunctions';
 import { API_BASE_URL } from '@/shared/constants';
+import Toaster from '@/shared/handlers/Custom/Toaster';
 
 const axiosInstance = axios.create({
   baseURL: API_BASE_URL, // use .env for flexibility
@@ -28,13 +29,21 @@ axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
     const status = error.response?.status;
+    const apiMessage = error.response?.data?.message || error.message;
+    const isActiveRequestError =
+      apiMessage === 'An active request already exists for this resource';
 
-    if (status === 401) {
+    if (isActiveRequestError) {
+      Toaster({
+        type: 'error',
+        text: apiMessage,
+      });
+    } else if (status === 401) {
       console.warn("Unauthorized. Possibly redirect to login.");
     } else if (status === 500) {
       console.error("Internal Server Error.");
     } else {
-      console.error("API error:", error.response?.data?.message || error.message);
+      console.error("API error:", apiMessage);
     }
 
     return Promise.reject(error);

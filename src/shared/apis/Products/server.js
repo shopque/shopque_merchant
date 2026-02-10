@@ -5,7 +5,14 @@ import axios from 'axios';
 
 export async function GetAllProductsData() {
   try {
-    const response = await axios.get(`${API_BASE_URL}/product/all?page=1&limit=20`);
+    const token = await getAuthTokenFromRequest(cookies)
+    if(!token) throw new Error("No token found");
+    const response = await axios.get(`${API_BASE_URL}/product/merchant?page=1&limit=20`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+    });
     return response?.data || {};
   } catch (error) {
     console.error(error)

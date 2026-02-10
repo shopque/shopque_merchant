@@ -57,7 +57,7 @@ export async function fetchUserProfile(token) {
 
 export async function GetAllProducts(queryParams) {
   try {
-    const response = await axios.get(`${API_BASE_URL}/product/all`, {
+    const response = await axios.get(`${API_BASE_URL}/product/merchant`, {
       params: queryParams,
     })
     return response?.data

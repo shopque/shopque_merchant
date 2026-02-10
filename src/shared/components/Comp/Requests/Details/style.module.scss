@@ -1,0 +1,397 @@
+.detailsPage {
+  padding-right: 1.5rem;
+}
+
+.loadingState,
+.emptyState {
+  padding: 3rem;
+  text-align: center;
+}
+
+.loadingIcon,
+.emptyIcon {
+  font-size: 2.25rem;
+  margin-bottom: 1rem;
+}
+
+.loadingText,
+.emptyText {
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.headerCard,
+.sectionCard,
+.actionCard {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .headerRow {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.idRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.copyButton {
+  margin-left: 0.5rem;
+  color: #2563eb;
+}
+
+.copyButton:hover {
+  text-decoration: underline;
+}
+
+.badgeColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.statusBadgeIcon {
+  font-size: 1.125rem;
+}
+
+.priorityBadge {
+  padding: 0.25rem 1rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.status-pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.status-under_review {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.status-partially_approved {
+  background-color: #ede9fe;
+  color: #5b21b6;
+}
+
+.status-approved {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.status-rejected {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.status-withdrawn {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+.status-expired {
+  background-color: #e5e7eb;
+  color: #4b5563;
+}
+
+.priority-low {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.priority-medium {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.priority-high {
+  background-color: #ffedd5;
+  color: #9a3412;
+}
+
+.priority-urgent {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+@media (min-width: 768px) {
+  .metaGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.metaLabel {
+  font-size: 0.75rem;
+  color: #4b5563;
+}
+
+.metaValue {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.metaIcon {
+  font-size: 1.125rem;
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.requestGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .requestGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.requestCard {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.requestLabel {
+  font-size: 0.875rem;
+  color: #4b5563;
+  margin-bottom: 0.25rem;
+  text-transform: capitalize;
+}
+
+.requestValue {
+  font-weight: 600;
+  color: #111827;
+}
+
+.approvalBlock {
+  margin-bottom: 1rem;
+}
+
+.approvedTitle {
+  font-weight: 600;
+  color: #15803d;
+  margin-bottom: 0.5rem;
+}
+
+.approvedCard {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.approvedItem {
+  font-size: 0.875rem;
+  color: #166534;
+  text-transform: capitalize;
+  padding: 0.25rem 0;
+}
+
+.rejectedTitle {
+  font-weight: 600;
+  color: #b91c1c;
+  margin-bottom: 0.5rem;
+}
+
+.rejectedList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rejectedCard {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+
+.rejectedField {
+  font-size: 0.875rem;
+  color: #991b1b;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.rejectedReason {
+  font-size: 0.875rem;
+  color: #b91c1c;
+  margin-top: 0.25rem;
+}
+
+.adminNotesCard {
+  margin-top: 1rem;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.adminNotesTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  margin-bottom: 0.5rem;
+}
+
+.adminNotesText {
+  font-size: 0.875rem;
+  color: #1e3a8a;
+}
+
+.notesCard {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.notesText {
+  color: #111827;
+}
+
+.timelineList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.timelineItem {
+  display: flex;
+  gap: 1rem;
+}
+
+.timelineMarker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timelineDot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+}
+
+.timelineDotPrimary {
+  background-color: #2563eb;
+}
+
+.timelineDotSuccess {
+  background-color: #16a34a;
+}
+
+.timelineDotError {
+  background-color: #dc2626;
+}
+
+.timelineLine {
+  width: 0.125rem;
+  height: 3rem;
+  background-color: #d1d5db;
+}
+
+.timelineContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.timelineTitle {
+  font-weight: 600;
+}
+
+.timelineDate {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.actionCard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.acceptButton {
+  background-color: #16a34a;
+}
+
+.acceptButton:hover {
+  background-color: #166534;
+}
+
+.rejectButton {
+  background-color: #ca8a04;
+}
+
+.rejectButton:hover {
+  background-color: #a16207;
+}
+
+.backButton {
+  background-color: #4b5563;
+}
+
+.backButton:hover {
+  background-color: #1f2937;
+}

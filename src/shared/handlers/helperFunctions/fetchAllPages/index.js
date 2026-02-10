@@ -9,7 +9,7 @@ export async function fetchAllPages({ filters }) {
   let totalPages = 1;
   let limit = 1000;
   while (page <= totalPages) {
-    const response = await axios.get(`${API_BASE_URL}/product/all${filters?.search ? `?search=${filters?.search}` : ''}`);
+    const response = await axios.get(`${API_BASE_URL}/product/merchant${filters?.search ? `?search=${filters?.search}` : ''}`);
 
     if (response.request.status == 200) {
       // transform data like in your hook

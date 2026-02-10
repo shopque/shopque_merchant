@@ -16,6 +16,7 @@ import { DateRangePicker } from '../../Reusable/dateRangePicker';
 import { getAllProductsParams, objectToQueryString } from '@/shared/utils';
 import { DeleteAccount, DeleteProductById, GetAllProductsData } from '@/shared/apis/Products/client';
 import { GetAllUsers } from '@/shared/apis/Users/client';
+import styles from './style.module.scss';
 
 export default function ProductsPage({ products: initialProducts }) {
     const router = useRouter();
@@ -130,12 +131,14 @@ export default function ProductsPage({ products: initialProducts }) {
             return {
                 ...col,
                 cell: (info) => (
-                    <Button
-                        className="bg-blue-600 hover:bg-blue-800"
-                        onClick={() => router.push(`/merchant/products/${info.row.original._id}/update`)}
-                    >
-                        Update
-                    </Button>
+                    <div className={styles.updateActionRow}>
+                        <Button
+                            className={styles.updateButton}
+                            onClick={() => router.push(`/merchant/requests/create?product_id=${info.row.original._id}`)}
+                        >
+                            Request Update
+                        </Button>
+                    </div>
                 ),
             };
         }
@@ -144,7 +147,7 @@ export default function ProductsPage({ products: initialProducts }) {
 
     return (
         <div>
-            <div className="flex justify-end !pr-6 !mb-4 gap-4">
+            <div className={styles.actionRow}>
                 <Button href="/merchant/products/create" size="md">
                     Add New Item
                 </Button>
@@ -160,68 +163,47 @@ export default function ProductsPage({ products: initialProducts }) {
             </div>
 
             {/* Filters Responsive Dropdown */}
-            <div className="lg:hidden">
+            <div className={styles.filtersToggle}>
                 <button
                     type="button"
                     onClick={() => setShowFilters((prev) => !prev)}
-                    className="flex w-full items-center justify-between rounded-md border border-gray-300 !mb-2 !px-4 !py-2 text-sm font-medium text-gray-700"
+                    className={styles.toggleButton}
                 >
                     Filters
                     {showFilters ? (
-                        <ArrowUpIcon className="h-5 w-5" />
+                        <ArrowUpIcon className={styles.toggleIcon} />
                     ) : (
-                        <ArrowDownIcon className="h-5 w-5" />
+                        <ArrowDownIcon className={styles.toggleIcon} />
                     )}
                 </button>
             </div>
 
             {/* Filters Container */}
             <div
-                className={`flex flex-col gap-4 rounded-[0.5rem] border border-[#e2e8f0] !px-4 !pt-2 !mb-4 sm:flex-row ${showFilters ? 'block' : 'hidden'} lg:flex`}
+                className={`${styles.filtersContainer} ${showFilters ? styles.filtersShown : styles.filtersHidden}`}
             >
                 {/* Search */}
-                <div className="relative flex-1">
-                    <label className="text-md font-bold">Search</label>
+                <div className={styles.searchGroup}>
+                    <label className={styles.searchLabel}>Search</label>
                     <Input
                         type="search"
                         placeholder="Search by Title, Slug, Category, Sub Category, Type"
-                        className="!mt-2"
+                        className={styles.searchInput}
                         value={inputValue}
                         onChange={(e) => handleSearch(e.target.value)}
                     />
                 </div>
 
-                {/* Range Picker */}
-                {/* <div className="relative flex-1">
-                    <label className="text-md font-bold">Select Date</label>
-                    <DateRangePicker
-                        value={{
-                            from: filters['travelDateFrom']
-                                ? new Date(filters['travelDateFrom'])
-                                : undefined,
-                            to: filters['travelDateTo']
-                                ? new Date(filters['travelDateTo'])
-                                : undefined,
-                        }}
-                        onChange={(e) => {
-                            updateFilter(
-                                'travelDateFrom',
-                                e?.from ? format(e.from, 'yyyy-MM-dd') : ''
-                            );
-                            updateFilter('travelDateTo', e?.to ? format(e.to, 'yyyy-MM-dd') : '');
-                        }}
-                        buttonClassName="!h-[43px] !w-full !justify-between"
-                    />
-                </div> */}
+                {/* Range Picker removed */}
             </div>
 
             <DataTable columns={UpdatedColumns} data={products} />
 
-            <div className="flex flex-col justify-between !mt-4 lg:flex-row lg:items-center">
-                <div className="flex items-center justify-center gap-4">
-                    <div className="flex items-center gap-2">
-                        <p className="text-nowrap">Rows per page</p>
-                        <div className="max-w-20">
+            <div className={styles.footerRow}>
+                <div className={styles.footerLeft}>
+                    <div className={styles.rowsGroup}>
+                        <p className={styles.rowsLabel}>Rows per page</p>
+                        <div className={styles.rowsDropdown}>
                             <FilterDropdown
                                 value={limit.toString()}
                                 options={[20, 50, 100].map((n) => ({
@@ -235,15 +217,15 @@ export default function ProductsPage({ products: initialProducts }) {
                                         setPage(1);
                                     }
                                 }}
-                                ClassName="gap-2"
+                                ClassName={styles.dropdownGap}
                             />
                         </div>
                     </div>
-                    <div className="text-sm text-[#64748B]">
+                    <div className={styles.paginationText}>
                         {paginationData(page, limit, products.length, totalCount)}
                     </div>
                 </div>
-                <div className="mx-auto max-w-[500px] lg:mx-0">
+                <div className={styles.paginationWrapper}>
                     <TablePagination
                         page={page}
                         totalPages={totalPages}

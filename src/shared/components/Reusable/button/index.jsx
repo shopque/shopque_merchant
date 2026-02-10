@@ -3,35 +3,34 @@ import * as React from 'react'
 import { cva } from 'class-variance-authority'
 import { cn } from '@/shared/utils'
 import Link from 'next/link'
+import styles from './style.module.scss'
 
 // define styles
-const buttonVariants = cva(
-  'flex justify-center items-center font-semibold shadow-sm cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
-  {
+const buttonVariants = cva(styles.base, {
     variants: {
       variant: {
-        default: 'bg-[#171717] text-white',
-        destructive: 'bg-red-600 text-white hover:bg-red-700',
-        outline: 'border border-gray-300 bg-white text-gray-900',
-        secondary: 'bg-gray-200 text-gray-800 hover:bg-gray-300',
-        ghost: 'shadow-none bg-transparent hover:bg-gray-100 text-gray-700',
-        link: 'text-blue-600 underline-offset-4 hover:underline',
+        default: styles.variantDefault,
+        destructive: styles.variantDestructive,
+        outline: styles.variantOutline,
+        secondary: styles.variantSecondary,
+        ghost: styles.variantGhost,
+        link: styles.variantLink,
       },
       size: {
-        default: '!px-3 !py-1 text-sm',
-        sm: '!h-8 !px-3 !text-xs',
-        md: '!h-9 !px-3 !text-sm',
-        lg: '!h-10 !px-4 !text-base',
-        full: 'w-full !h-10 !px-4 !text-base',
-        icon: '!h-10 !w-10 flex items-center justify-center',
+        default: styles.sizeDefault,
+        sm: styles.sizeSm,
+        md: styles.sizeMd,
+        lg: styles.sizeLg,
+        full: styles.sizeFull,
+        icon: styles.sizeIcon,
       },
       rounded: {
-        default: 'rounded-md',
-        sm: 'rounded-sm',
-        lg: 'rounded-lg',
-        xl: 'rounded-xl',
-        full: 'rounded-full',
-        none: 'rounded-none',
+        default: styles.roundedDefault,
+        sm: styles.roundedSm,
+        lg: styles.roundedLg,
+        xl: styles.roundedXl,
+        full: styles.roundedFull,
+        none: styles.roundedNone,
       },
     },
     defaultVariants: {

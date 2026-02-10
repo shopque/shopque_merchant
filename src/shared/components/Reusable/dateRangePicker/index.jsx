@@ -8,6 +8,7 @@ import { Calendar } from '../Calender';
 import { DownArrowIcon } from '@/assets/reactIcons';
 import { Label } from '../UI/label';
 import { Popover, PopoverContent, PopoverTrigger } from '../UI/popover';
+import styles from './style.module.scss';
 
 export function DateRangePicker({
     value,
@@ -78,8 +79,8 @@ export function DateRangePicker({
     };
 
     return (
-        <div className={`flex flex-col gap-2 ${className}`}>
-           {label && <Label htmlFor="date-range" className="!px-1 text-sm font-medium text-gray-700">
+        <div className={`${styles.wrapper} ${className || ''}`}>
+           {label && <Label htmlFor="date-range" className={styles.label}>
                 {label}
             </Label>}
             <Popover open={open} onOpenChange={setOpen}>
@@ -87,17 +88,17 @@ export function DateRangePicker({
                     <Button
                         variant="outline"
                         id="date-range"
-                        className={`flex w-full justify-between font-normal shadow-none ${buttonClassName}`}
+                        className={`${styles.triggerButton} ${buttonClassName || ''}`}
                     >
                         {formatted}
-                        <DownArrowIcon className="h-4 w-4" />
+                        <DownArrowIcon className={styles.icon} />
                     </Button>
                 </PopoverTrigger>
 
-                <PopoverContent className="w-auto !p-4" align="start">
-                    <div className="flex gap-4">
-                        <div>
-                            <Label className="mb-1 block text-sm">From</Label>
+                <PopoverContent className={styles.popoverContent} align="start">
+                    <div className={styles.calendars}>
+                        <div className={styles.calendarColumn}>
+                            <Label className={styles.calendarLabel}>From</Label>
                             <Calendar
                                 mode="single"
                                 selected={from}
@@ -111,8 +112,8 @@ export function DateRangePicker({
                                 numberOfMonths={1}
                             />
                         </div>
-                        <div>
-                            <Label className="mb-1 block text-sm">To</Label>
+                        <div className={styles.calendarColumn}>
+                            <Label className={styles.calendarLabel}>To</Label>
                             <Calendar
                                 mode="single"
                                 selected={to}
@@ -125,7 +126,7 @@ export function DateRangePicker({
                     </div>
 
                     {showClearButton && (
-                        <div className="!mt-4 flex justify-end">
+                        <div className={styles.clearRow}>
                             <Button variant="ghost" size="md" onClick={handleClear}>
                                 Clear
                             </Button>

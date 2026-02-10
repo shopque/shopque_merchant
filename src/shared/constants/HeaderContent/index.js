@@ -57,4 +57,13 @@ export const navItems = [
       }
     ]
   },
+   {
+    label: 'Requests',
+    children: [
+      {
+        label: 'Update Requests',
+        route: '/merchant/requests'
+      }
+    ]
+  },
 ];

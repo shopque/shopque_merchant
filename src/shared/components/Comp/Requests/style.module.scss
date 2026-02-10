@@ -1,0 +1,177 @@
+.requestsPage {
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-right: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .statsGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.statsCard {
+  border-radius: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid transparent;
+}
+
+.statsCardBlue {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.statsCardYellow {
+  background-color: #fefce8;
+  border-color: #fef08a;
+}
+
+.statsCardGreen {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.statsCardRed {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
+.statsCount {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.statsCountBlue {
+  color: #2563eb;
+}
+
+.statsCountYellow {
+  color: #ca8a04;
+}
+
+.statsCountGreen {
+  color: #16a34a;
+}
+
+.statsCountRed {
+  color: #dc2626;
+}
+
+.statsLabel {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.filterCard {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  margin-right: 1.5rem;
+}
+
+.filterRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .filterRow {
+    flex-direction: row;
+  }
+}
+
+.searchInput {
+  flex: 1 1 0%;
+}
+
+.filterToggleButton {
+  background-color: #e5e7eb;
+  color: #1f2937;
+}
+
+.filterToggleButton:hover {
+  background-color: #d1d5db;
+}
+
+.filterGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+@media (min-width: 768px) {
+  .filterGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tableCard {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  margin-right: 1.5rem;
+}
+
+.paginationRow {
+  border-top: 1px solid #e5e7eb;
+  padding: 1rem;
+}
+
+.emptyState {
+  padding: 3rem;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 2.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.emptyText {
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.actionButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.viewButton {
+  background-color: #2563eb;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.viewButton:hover {
+  background-color: #1e40af;
+}
+
+.withdrawButton {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+}

@@ -1,0 +1,203 @@
+.wrapper {
+  padding-right: 1.5rem;
+}
+
+.header {
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #4b5563;
+}
+
+.productInfo {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.productInfoLabel {
+  font-size: 0.875rem;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.productInfoTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.productInfoSku {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: #1d4ed8;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.section {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.fieldRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.fieldMain {
+  flex: 1;
+}
+
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.inputNote {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.checkboxColumn {
+  display: flex;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.checkboxColumnTop {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 2rem;
+}
+
+.checkboxLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.checkboxText {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.inputDisabled :global(input) {
+  background: #f3f4f6;
+}
+
+.textarea,
+.select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  outline: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.textarea:focus,
+.select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+}
+
+.priorityHint,
+.notesHint {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.selectedSummary {
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.selectedTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #064e3b;
+  margin-bottom: 0.5rem;
+}
+
+.selectedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.selectedChip {
+  background: #bbf7d0;
+  color: #065f46;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.selectedEmpty {
+  font-size: 0.875rem;
+  color: #047857;
+}
+
+.actionRow {
+  display: flex;
+  gap: 1rem;
+}
+
+.submitButton {
+  background: #2563eb;
+}
+
+.submitButton:hover {
+  background: #1d4ed8;
+}
+
+.submitButton:disabled {
+  background: #9ca3af;
+}
+
+.cancelButton {
+  background: #4b5563;
+}
+
+.cancelButton:hover {
+  background: #1f2937;
+}

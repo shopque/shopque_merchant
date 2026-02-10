@@ -7,18 +7,19 @@ import {
     DropdownMenuRadioItem,
 } from './DropdownStates';
 import { Button } from '@/shared/components/Reusable/button';
+import styles from './style.module.scss';
 
 export function FilterDropdown({ title, value, options, onValueChange, rightIcon = true, ClassName }) {
     const selectedLabel = options.find((opt) => opt.value === value)?.label || 'All';
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button variant="outline" className={`w-full flex !justify-between text-sm ${ClassName || ''}`}>
+                <Button variant="outline" className={`${styles.triggerButton} ${ClassName || ''}`}>
                     {title && `${title}:`} {selectedLabel || 'All'}{' '}
                     {rightIcon && <DownArrowIcon />}
                 </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="min-w-[8rem]">
+            <DropdownMenuContent className={styles.content}>
                 <DropdownMenuRadioGroup value={value} onValueChange={(val) => onValueChange(val)}>
                     {options.map((opt) => (
                         <DropdownMenuRadioItem

@@ -3,10 +3,20 @@ import axiosInstance from "@/shared/libs/axiosInstance";
 
 export async function GetAllProductsData({search, page = 1, limit = 20}) {
   try {
-    const response = await axiosInstance.get(`/product/all?${`page=${page}`} ${`&limit=${limit}`} ${search ? `&search=${search}` : ''}`);
+    const response = await axiosInstance.get(`/product/merchant?${`page=${page}`} ${`&limit=${limit}`} ${search ? `&search=${search}` : ''}`);
     return response?.data || {};
   } catch (error) {
     console.log(error)
+  }
+}
+
+export async function GetProductById(id) {
+  try {
+    const response = await axiosInstance.get(`/product/${id}`);
+    return response?.data || null;
+  } catch (error) {
+    console.error('Error fetching product:', error);
+    return null;
   }
 }
 

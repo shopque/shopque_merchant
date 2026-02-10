@@ -1,0 +1,106 @@
+.carouselBase {
+  border-radius: 6px;
+}
+
+@media (min-width: 768px) {
+  .carouselBase {
+    border-radius: 12px;
+  }
+}
+
+.carouselNoGutter {
+  width: 100vw;
+}
+
+.contentBase {
+  border-radius: 6px;
+}
+
+@media (min-width: 768px) {
+  .contentBase {
+    border-radius: 12px;
+  }
+}
+
+.contentNoGutter {
+  padding-left: 4vw;
+}
+
+.arrowBase {
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+@media (min-width: 768px) {
+  .arrowBase {
+    display: flex;
+  }
+}
+
+.arrowInsideRight {
+  right: 0.5rem;
+}
+
+.arrowInsideLeft {
+  left: 0.5rem;
+}
+
+.arrowOutsideRight {
+  right: -1rem;
+}
+
+.arrowOutsideLeft {
+  left: -1rem;
+}
+
+.arrowElevated {
+  color: rgba(17, 24, 39, 0.8);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.arrowElevated:hover {
+  color: #111827;
+  background: #ffffff;
+  box-shadow: 0 15px 20px -6px rgba(0, 0, 0, 0.15);
+}
+
+.arrowGrouped {
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .arrowGrouped {
+    opacity: 0;
+  }
+  :global(.group:hover) .arrowGrouped {
+    opacity: 1;
+  }
+  .arrowGrouped:disabled {
+    opacity: 0;
+  }
+}
+
+.dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.25rem;
+  padding: 0.5rem 0;
+}
+
+.dot {
+  width: 0.625rem;
+  height: 0.4375rem;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.dotActive {
+  background: var(--primary-color, #2563eb);
+  width: 2rem;
+  transform: scale(1);
+}

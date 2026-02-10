@@ -17,6 +17,7 @@ import {
 import { CreateProductDetails, UpdateProductDetails } from '@/shared/apis/Products/client';
 import ColorImageUploadModal from '@/shared/components/Reusable/ColorImageUploadModal';
 import SizeStockModal from '@/shared/components/Reusable/SizeStockModal';
+import styles from './style.module.scss';
 
 export default function CreateProduct({ isUpdating = false, id = null, data = null }) {
     const router = useRouter();
@@ -311,7 +312,7 @@ export default function CreateProduct({ isUpdating = false, id = null, data = nu
     };
 
     return (
-        <div className="BodyWrapper flex-center">
+        <div className={styles.bodyWrapper}>
             <MultiStepForm
                 title={isUpdating ? 'Update Product' : 'Create New Product'}
                 steps={steps}

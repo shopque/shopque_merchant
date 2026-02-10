@@ -1,0 +1,151 @@
+.actionRow {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 1.5rem;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.updateActionRow {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filtersToggle {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .filtersToggle {
+    display: none;
+  }
+}
+
+.toggleButton {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 0.375rem;
+  border: 1px solid #d1d5db;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  background: #ffffff;
+}
+
+.toggleIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.filtersContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem 1rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.filtersHidden {
+  display: none;
+}
+
+.filtersShown {
+  display: flex;
+}
+
+@media (min-width: 1024px) {
+  .filtersContainer {
+    flex-direction: row;
+  }
+  .filtersHidden {
+    display: flex;
+  }
+}
+
+.searchGroup {
+  position: relative;
+  flex: 1;
+}
+
+.searchLabel {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.searchInput {
+  margin-top: 0.5rem;
+}
+
+.updateButton {
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.updateButton:hover {
+  background: #1d4ed8;
+}
+
+.footerRow {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .footerRow {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.footerLeft {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.rowsGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rowsLabel {
+  white-space: nowrap;
+}
+
+.rowsDropdown {
+  max-width: 5rem;
+}
+
+.dropdownGap {
+  gap: 0.5rem;
+}
+
+.paginationText {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.paginationWrapper {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 500px;
+}
+
+@media (min-width: 1024px) {
+  .paginationWrapper {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
