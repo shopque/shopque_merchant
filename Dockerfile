@@ -6,6 +6,7 @@ COPY package*.json ./
 RUN npm install --legacy-peer-deps
 
 COPY . .
+RUN npx update-browserslist-db@latest
 RUN npm run build
 
 EXPOSE 3000
