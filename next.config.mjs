@@ -5,6 +5,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const nextConfig = {
+  basePath: '/merchant',
   images: {
     domains: ["via.placeholder.com", "gratisography.com", "ids.si.edu"],
   },
