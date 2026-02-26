@@ -61,7 +61,7 @@ export const navItems = [
     label: 'Requests',
     children: [
       {
-        label: 'Update Requests',
+        label: 'Requests',
         route: '/merchant/requests'
       }
     ]
