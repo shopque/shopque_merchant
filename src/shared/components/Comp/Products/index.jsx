@@ -134,7 +134,7 @@ export default function ProductsPage({ products: initialProducts }) {
                     <div className={styles.updateActionRow}>
                         <Button
                             className={styles.updateButton}
-                            onClick={() => router.push(`/merchant/requests/create?product_id=${info.row.original._id}`)}
+                            onClick={() => router.push(`/requests/create?product_id=${info.row.original._id}`)}
                         >
                             Request Update
                         </Button>

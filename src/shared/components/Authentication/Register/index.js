@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import styles from "./style.module.scss";
 import Image from "next/image";
 import { otpSend } from "@/app/api/routeServer";
+import { API_ROUTE } from "@/shared/constants";
 import Toaster from "@/shared/handlers/Custom/Toaster";
 import Input from "@/shared/handlers/Custom/Input";
 import FormProvider from "@/shared/handlers/Custom/FormProvider";
@@ -63,7 +64,7 @@ export default function Register({ setPage, setPageBox, setPhoneValue }) {
   // ✅ Handle submit
   const onSubmit = async (data) => {
     try {
-      const response = await fetch("/api/auth/signup", {
+      const response = await fetch(API_ROUTE("/api/auth/signup"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),

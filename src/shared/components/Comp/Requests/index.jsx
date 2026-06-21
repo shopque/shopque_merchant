@@ -130,7 +130,7 @@ export default function RequestsPage({ initialRequests = null }) {
               className={styles.viewButton}
               onClick={() =>
                 router.push(
-                  `/merchant/requests/${info.row.original._id || info.row.original.id}`
+                  `/requests/${info.row.original._id || info.row.original.id}`
                 )
               }
             >

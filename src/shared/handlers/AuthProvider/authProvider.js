@@ -8,9 +8,10 @@ import {
   createContext,
 } from "react";
 import { deleteCookie, getCookie } from "../helperFunctions";
-import { redirect, useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import Toaster from "../Custom/Toaster";
 import axiosInstance from "@/shared/libs/axiosInstance";
+import { API_ROUTE } from "@/shared/constants";
 
 const AuthContext = createContext();
 
@@ -43,13 +44,14 @@ const reducer = (state, action) => {
 export function AuthProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const router = useRouter();
+  const pathname = usePathname();
 
   const initial = useCallback(async () => {
     try {
       setLoader(true, 0);
       const token = getCookie("token");
       if (token != "No token found") {
-        const response = await fetch("/api/auth/profile", {
+        const response = await fetch(API_ROUTE("/api/auth/profile"), {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
@@ -73,8 +75,8 @@ export function AuthProvider({ children }) {
             },
           });
         }
-        else {
-          redirect("/merchant/login");
+        else if (!pathname?.includes('/merchant/login')) {
+          router.push("/merchant/login");
         }
       } else {
         dispatch({
@@ -90,7 +92,9 @@ export function AuthProvider({ children }) {
             preload: false,
           },
         });
-        redirect("/merchant/login");
+        if (!pathname?.includes('/merchant/login')) {
+          router.push("/merchant/login");
+        }
       }
     } catch (error) {
       console.error("Failed to fetch user data", error);
@@ -98,7 +102,9 @@ export function AuthProvider({ children }) {
         type: "error",
         text: "error while login",
       });
-      redirect("/merchant/login");
+      if (!pathname?.includes('/merchant/login')) {
+        router.push("/merchant/login");
+      }
     } finally {
       setLoader(false, 0);
       dispatch({
@@ -117,7 +123,7 @@ export function AuthProvider({ children }) {
   const login = useCallback(async (data) => {
     try {
       setLoader(true, 0);
-      const response = await fetch("/api/auth/login", {
+      const response = await fetch(API_ROUTE("/api/auth/login"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -174,7 +180,7 @@ export function AuthProvider({ children }) {
         type: "success",
         text: { message } || "Logged out Successfully",
       });
-      { redirection && redirect(redirection) }
+      { redirection && router.push(redirection) }
     } catch (error) {
       console.error("Failed to fetch user data", error);
     }

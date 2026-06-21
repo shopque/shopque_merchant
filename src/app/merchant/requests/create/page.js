@@ -14,6 +14,21 @@ export default function CreateUpdateRequestPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const fetchProduct = async () => {
+      setLoading(true);
+      const result = await GetProductById(productId);
+      if (result && result.status === 'success') {
+        setProduct(result.data.product);
+      } else {
+        Toaster({
+          type: 'error',
+          text: 'Failed to load product',
+        });
+        router.push('/merchant/products');
+      }
+      setLoading(false);
+    };
+
     if (!productId) {
       Toaster({
         type: 'error',
@@ -24,22 +39,7 @@ export default function CreateUpdateRequestPage() {
     }
 
     fetchProduct();
-  }, [productId]);
-
-  const fetchProduct = async () => {
-    setLoading(true);
-    const result = await GetProductById(productId);
-    if (result && result.status === 'success') {
-      setProduct(result.data.product);
-    } else {
-      Toaster({
-        type: 'error',
-        text: 'Failed to load product',
-      });
-      router.push('/merchant/products');
-    }
-    setLoading(false);
-  };
+  }, [productId, router]);
 
   if (loading) {
     return (

@@ -85,7 +85,7 @@ export default function UpdateRequestForm({ product, isUpdating = false }) {
         text: 'Inventory update request created successfully',
       });
       setTimeout(() => {
-        router.push(`/merchant/requests/${result.data.id}`);
+        router.push(`/requests/${result.data.id}`);
       }, 1500);
     }
   };
