@@ -57,6 +57,15 @@ export const navItems = [
       }
     ]
   },
+  {
+    label: 'Orders',
+    children: [
+      {
+        label: 'Orders & Shipments',
+        route: '/merchant/orders'
+      }
+    ]
+  },
    {
     label: 'Requests',
     children: [
